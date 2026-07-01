@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El Arqui — Tu socio en presupuestos de construcción con IA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:      #0a0a0a;
+      --gray-900: #18181b;
+      --gray-700: #3f3f46;
+      --gray-600: #52525b;
+      --gray-500: #71717a;
+      --gray-400: #a1a1aa;
+      --gray-200: #e4e4e7;
+      --gray-100: #f4f4f5;
+      --bg:       #ffffff;
+      --bg-soft:  #fafafa;
+      --accent:   #ea580c;
+      --accent-d: #c2410c;
+      --line:     #e7e7ea;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    ::selection { background: var(--accent); color: #fff; }
+
+    ::-webkit-scrollbar { width: 10px; }
+    ::-webkit-scrollbar-track { background: var(--bg-soft); }
+    ::-webkit-scrollbar-thumb { background: var(--gray-200); border-radius: 5px; border: 2px solid var(--bg-soft); }
+    ::-webkit-scrollbar-thumb:hover { background: var(--gray-400); }
+
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 2rem; }
+
+    /* ── Navbar ─────────────────────────────────────────── */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(255,255,255,.8);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid transparent;
+      transition: border-color .3s, box-shadow .3s;
+    }
+    .nav.scrolled { border-color: var(--line); box-shadow: 0 1px 20px rgba(0,0,0,.03); }
+    .nav-inner {
+      max-width: 1180px; margin: 0 auto; padding: 1.05rem 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .brand { display: flex; align-items: center; gap: .6rem; text-decoration: none; }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 8px;
+      background: var(--ink); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.05rem;
+    }
+    .brand-name { font-size: 1.2rem; font-weight: 800; color: var(--ink); letter-spacing: -.02em; }
+    .nav-links { display: flex; align-items: center; gap: .35rem; }
+    .nav-link {
+      padding: .5rem .9rem; border-radius: 7px;
+      font-size: .885rem; font-weight: 500; color: var(--gray-600);
+      text-decoration: none; transition: all .18s;
+    }
+    .nav-link:hover { color: var(--ink); background: var(--gray-100); }
+    .nav-sep { width: 1px; height: 22px; background: var(--line); margin: 0 .5rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: .5rem;
+      font-family: inherit; font-weight: 600; font-size: .9rem;
+      text-decoration: none; cursor: pointer; border: none;
+      transition: all .2s; white-space: nowrap;
+    }
+    .btn-dark {
+      background: var(--ink); color: #fff;
+      padding: .6rem 1.25rem; border-radius: 8px;
+    }
+    .btn-dark:hover { background: var(--gray-900); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(0,0,0,.15); color: #fff; }
+    .btn-ghost {
+      color: var(--ink); padding: .6rem 1.1rem; border-radius: 8px;
+      border: 1px solid var(--line); background: #fff;
+    }
+    .btn-ghost:hover { border-color: var(--gray-400); color: var(--ink); }
+    .btn-lg { padding: .85rem 1.7rem; font-size: .96rem; border-radius: 9px; }
+
+    /* ── Hero ───────────────────────────────────────────── */
+    .hero { padding: 10rem 0 5rem; position: relative; }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: .5rem;
+      padding: .35rem .85rem; border-radius: 2rem;
+      border: 1px solid var(--line); background: var(--bg-soft);
+      font-size: .8rem; font-weight: 500; color: var(--gray-600);
+      margin-bottom: 1.75rem;
+    }
+    .hero-eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4.4rem);
+      font-weight: 800; line-height: 1.04; letter-spacing: -.035em;
+      max-width: 900px; margin-bottom: 1.5rem;
+    }
+    .hero h1 em { font-style: normal; color: var(--accent); }
+    .hero-sub {
+      font-size: clamp(1.05rem, 2vw, 1.3rem); color: var(--gray-600);
+      max-width: 620px; line-height: 1.55; margin-bottom: 2.5rem; font-weight: 400;
+    }
+    .hero-actions { display: flex; gap: .9rem; flex-wrap: wrap; align-items: center; }
+    .hero-note { font-size: .84rem; color: var(--gray-500); margin-top: 1.5rem; display: flex; align-items: center; gap: .5rem; }
+    .hero-note i { color: var(--accent); }
+
+    /* ── Trust / stats strip ────────────────────────────── */
+    .trust { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--bg-soft); }
+    .trust-inner { padding: 2.75rem 0; }
+    .trust-label {
+      text-align: center; font-size: .78rem; font-weight: 600;
+      letter-spacing: .12em; text-transform: uppercase; color: var(--gray-500);
+      margin-bottom: 2rem;
+    }
+    .trust-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+    .trust-item { text-align: center; }
+    .trust-num { font-size: 2.4rem; font-weight: 800; letter-spacing: -.03em; line-height: 1; }
+    .trust-desc { font-size: .85rem; color: var(--gray-600); margin-top: .5rem; }
+
+    /* ── Section base ───────────────────────────────────── */
+    section.blk { padding: 6rem 0; }
+    .sec-tag {
+      display: flex; align-items: center; gap: .6rem;
+      font-size: .8rem; font-weight: 600; letter-spacing: .08em;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 1.1rem;
+    }
+    .sec-tag::before { content: ''; width: 28px; height: 1.5px; background: var(--accent); }
+    .sec-head { font-size: clamp(1.9rem, 4vw, 3rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.1; max-width: 720px; }
+    .sec-lead { font-size: 1.1rem; color: var(--gray-600); max-width: 620px; margin-top: 1.1rem; }
+
+    /* ── Numbered cards ─────────────────────────────────── */
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 3.5rem; }
+    .card {
+      border: 1px solid var(--line); border-radius: 16px;
+      padding: 2rem; background: #fff; transition: all .25s;
+      display: flex; flex-direction: column;
+    }
+    .card:hover { border-color: var(--ink); transform: translateY(-4px); box-shadow: 0 18px 40px rgba(0,0,0,.06); }
+    .card-num { font-size: .85rem; font-weight: 700; color: var(--accent); letter-spacing: .05em; margin-bottom: 1.25rem; }
+    .card-icon {
+      width: 44px; height: 44px; border-radius: 11px;
+      background: var(--gray-100); color: var(--ink);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; margin-bottom: 1.1rem;
+    }
+    .card h3 { font-size: 1.2rem; font-weight: 700; letter-spacing: -.01em; margin-bottom: .6rem; }
+    .card p { font-size: .93rem; color: var(--gray-600); line-height: 1.6; flex: 1; }
+    .card-link { margin-top: 1.25rem; font-size: .88rem; font-weight: 600; color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; gap: .4rem; transition: gap .2s; }
+    .card:hover .card-link { gap: .7rem; }
+    .card-link i { color: var(--accent); }
+
+    /* ── Gap / process rows ─────────────────────────────── */
+    .gap-sec { background: var(--ink); color: #fff; }
+    .gap-sec .sec-head { color: #fff; }
+    .gap-sec .sec-lead { color: var(--gray-400); }
+    .gap-sec .sec-tag { color: #fb923c; }
+    .gap-sec .sec-tag::before { background: #fb923c; }
+    .gap-list { margin-top: 3.5rem; display: flex; flex-direction: column; }
+    .gap-row {
+      display: grid; grid-template-columns: 60px 1fr 1fr; gap: 2rem; align-items: center;
+      padding: 1.75rem 0; border-top: 1px solid rgba(255,255,255,.12);
+    }
+    .gap-row:last-child { border-bottom: 1px solid rgba(255,255,255,.12); }
+    .gap-n { font-size: 1.05rem; font-weight: 700; color: #fb923c; }
+    .gap-problem { font-size: 1.15rem; font-weight: 600; color: #fff; display: flex; align-items: center; gap: .75rem; }
+    .gap-problem .pi { color: var(--gray-500); font-size: 1.1rem; }
+    .gap-solution { font-size: .96rem; color: var(--gray-400); display: flex; align-items: center; gap: .75rem; }
+    .gap-solution .si { color: #fb923c; font-size: 1.05rem; flex-shrink: 0; }
+
+    /* ── Metrics ────────────────────────────────────────── */
+    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; margin-top: 3.5rem; }
+    .metric { border-left: 2px solid var(--accent); padding-left: 1.5rem; }
+    .metric-big { font-size: clamp(3rem, 6vw, 4.5rem); font-weight: 800; letter-spacing: -.04em; line-height: 1; }
+    .metric-lbl { font-size: 1rem; font-weight: 600; margin-top: .75rem; }
+    .metric-desc { font-size: .9rem; color: var(--gray-600); margin-top: .35rem; }
+    .metrics-note { font-size: .82rem; color: var(--gray-400); margin-top: 2.5rem; text-align: center; }
+
+    /* ── How it works (steps) ───────────────────────────── */
+    .steps { margin-top: 3.5rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; position: relative; }
+    .step { position: relative; }
+    .step-n {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: var(--ink); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; font-weight: 700; margin-bottom: 1.25rem;
+    }
+    .step h4 { font-size: 1.15rem; font-weight: 700; margin-bottom: .55rem; letter-spacing: -.01em; }
+    .step p { font-size: .93rem; color: var(--gray-600); line-height: 1.6; }
+
+    /* ── FAQ ────────────────────────────────────────────── */
+    .faq-sec { background: var(--bg-soft); border-top: 1px solid var(--line); }
+    .faq-layout { display: grid; grid-template-columns: 340px 1fr; gap: 4rem; align-items: start; }
+    .faq-list { border-top: 1px solid var(--line); }
+    .faq-item { border-bottom: 1px solid var(--line); }
+    .faq-q {
+      width: 100%; text-align: left; background: none; border: none;
+      padding: 1.4rem 0; font-family: inherit; font-size: 1.05rem; font-weight: 600;
+      color: var(--ink); cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    }
+    .faq-q i { color: var(--gray-400); transition: transform .3s; flex-shrink: 0; }
+    .faq-item.open .faq-q i { transform: rotate(45deg); color: var(--accent); }
+    .faq-a { max-height: 0; overflow: hidden; transition: max-height .35s ease; }
+    .faq-a-inner { padding: 0 0 1.4rem; font-size: .96rem; color: var(--gray-600); line-height: 1.65; }
+
+    /* ── CTA band ───────────────────────────────────────── */
+    .cta-band { padding: 5.5rem 0; }
+    .cta-box {
+      background: var(--ink); border-radius: 24px; padding: 4rem 3rem; text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .cta-box::before {
+      content: ''; position: absolute; top: -50%; left: 50%; transform: translateX(-50%);
+      width: 600px; height: 400px;
+      background: radial-gradient(ellipse, rgba(234,88,12,.25) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .cta-box h2 { font-size: clamp(1.9rem, 4vw, 2.8rem); font-weight: 800; color: #fff; letter-spacing: -.03em; position: relative; }
+    .cta-box p { color: var(--gray-400); font-size: 1.1rem; margin: 1rem auto 2.25rem; max-width: 480px; position: relative; }
+    .cta-actions { display: flex; gap: .9rem; justify-content: center; flex-wrap: wrap; position: relative; }
+    .btn-accent { background: var(--accent); color: #fff; padding: .85rem 1.7rem; border-radius: 9px; font-size: .96rem; }
+    .btn-accent:hover { background: var(--accent-d); color: #fff; transform: translateY(-1px); }
+    .btn-white { background: #fff; color: var(--ink); padding: .85rem 1.7rem; border-radius: 9px; font-size: .96rem; }
+    .btn-white:hover { background: var(--gray-100); color: var(--ink); }
+
+    /* ── Footer ─────────────────────────────────────────── */
+    footer { border-top: 1px solid var(--line); padding: 4rem 0 2.5rem; }
+    .foot-top { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+    .foot-mission { font-size: .95rem; color: var(--gray-600); max-width: 340px; margin-top: 1rem; line-height: 1.6; }
+    .foot-col h5 { font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gray-400); margin-bottom: 1rem; }
+    .foot-col a { display: block; font-size: .92rem; color: var(--gray-600); text-decoration: none; padding: .3rem 0; transition: color .18s; }
+    .foot-col a:hover { color: var(--ink); }
+    .foot-bottom {
+      border-top: 1px solid var(--line); padding-top: 2rem;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+      font-size: .85rem; color: var(--gray-500);
+    }
+    .foot-team { font-size: .82rem; }
+
+    /* ── Reveal animation ───────────────────────────────── */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+
+    /* ── Responsive ─────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .cards, .metrics, .steps { grid-template-columns: 1fr; }
+      .trust-grid { grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+      .gap-row { grid-template-columns: 40px 1fr; }
+      .gap-solution { grid-column: 2; }
+      .faq-layout { grid-template-columns: 1fr; gap: 1.5rem; }
+      .foot-top { grid-template-columns: 1fr; gap: 2rem; }
+    }
+    @media (max-width: 640px) {
+      .wrap, .nav-inner { padding-left: 1.25rem; padding-right: 1.25rem; }
+      .nav-links .nav-link { display: none; }
+      .nav-links .nav-link.keep, .nav-sep { display: none; }
+      .hero { padding-top: 8rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Navbar ──────────────────────────────────────────── -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#top" class="brand">
+      <span class="brand-mark"><i class="bi bi-rulers"></i></span>
+      <span class="brand-name">El Arqui</span>
+    </a>
+    <div class="nav-links">
+      <a href="#problema" class="nav-link">El problema</a>
+      <a href="#donde" class="nav-link">Dónde aplicar IA</a>
+      <a href="#proceso" class="nav-link">Cómo funciona</a>
+      <a href="#resultados" class="nav-link">Resultados</a>
+      <span class="nav-sep"></span>
+      <a href="/login" class="nav-link keep">Iniciar sesión</a>
+      <a href="/register" class="btn btn-dark">Empezar gratis</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ── Hero ────────────────────────────────────────────── -->
+<span id="top"></span>
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-eyebrow">
+      <span class="dot"></span>
+      Impulsado por Google Gemini AI
+    </div>
+    <h1>Tu socio en <em>presupuestos</em> de construcción con IA.</h1>
+    <p class="hero-sub">
+      La mayoría de las cotizaciones tardan días y se calculan a mano.
+      Las nuestras se generan en segundos — con desglose itemizado y precios
+      reales del mercado boliviano.
+    </p>
+    <div class="hero-actions">
+      <a href="/register" class="btn btn-dark btn-lg">
+        Crear cuenta gratuita <i class="bi bi-arrow-right"></i>
+      </a>
+      <a href="/login" class="btn btn-ghost btn-lg">Iniciar sesión</a>
+    </div>
+    <div class="hero-note">
+      <i class="bi bi-check-circle-fill"></i>
+      Sin tarjeta · Análisis en menos de 30 segundos · 60+ ítems en catálogo
+    </div>
+  </div>
+</section>
+
+<!-- ── Trust / stats ───────────────────────────────────── -->
+<div class="trust">
+  <div class="wrap trust-inner">
+    <div class="trust-label">Precios de referencia del mercado de Santa Cruz de la Sierra · 2024</div>
+    <div class="trust-grid">
+      <div class="trust-item reveal">
+        <div class="trust-num">60+</div>
+        <div class="trust-desc">ítems en el catálogo de precios</div>
+      </div>
+      <div class="trust-item reveal">
+        <div class="trust-num">4</div>
+        <div class="trust-desc">categorías de obra cubiertas</div>
+      </div>
+      <div class="trust-item reveal">
+        <div class="trust-num">&lt;30s</div>
+        <div class="trust-desc">por análisis de imagen</div>
+      </div>
+      <div class="trust-item reveal">
+        <div class="trust-num">100%</div>
+        <div class="trust-desc">desglose itemizado guardado</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── Dónde aplicar IA (numbered cards) ───────────────── -->
+<section class="blk" id="donde">
+  <div class="wrap">
+    <div class="sec-tag reveal">Dónde empezar</div>
+    <h2 class="sec-head reveal">Tres formas de usar El Arqui según tu obra.</h2>
+    <p class="sec-lead reveal">Sube una imagen y deja que la IA haga el cálculo pesado — tú tomas la decisión.</p>
+
+    <div class="cards">
+      <div class="card reveal">
+        <div class="card-num">01</div>
+        <div class="card-icon"><i class="bi bi-image"></i></div>
+        <h3>Analizar una imagen</h3>
+        <p>Sube una foto de la fachada, plano o render. La IA identifica materiales, mano de obra y equipos, y estima cantidades realistas.</p>
+        <a href="/register" class="card-link">Analizar ahora <i class="bi bi-arrow-right"></i></a>
+      </div>
+      <div class="card reveal">
+        <div class="card-num">02</div>
+        <div class="card-icon"><i class="bi bi-list-check"></i></div>
+        <h3>Revisar el desglose</h3>
+        <p>Cada presupuesto incluye una lista itemizada — nombre, cantidad, unidad, precio unitario y subtotal — cruzada con el catálogo real.</p>
+        <a href="/register" class="card-link">Ver ejemplo <i class="bi bi-arrow-right"></i></a>
+      </div>
+      <div class="card reveal">
+        <div class="card-num">03</div>
+        <div class="card-icon"><i class="bi bi-printer"></i></div>
+        <h3>Exportar y presentar</h3>
+        <p>Guarda el historial, imprime en formato profesional o exporta a PDF para presentar al cliente o contratista.</p>
+        <a href="/register" class="card-link">Empezar <i class="bi bi-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── El problema (gap section, dark) ─────────────────── -->
+<section class="blk gap-sec" id="problema">
+  <div class="wrap">
+    <div class="sec-tag reveal">La brecha del presupuesto</div>
+    <h2 class="sec-head reveal">Cotizar a mano es lento, inconsistente y difícil de justificar.</h2>
+    <p class="sec-lead reveal">El Arqui cierra la brecha entre "una foto de la obra" y "un presupuesto defendible".</p>
+
+    <div class="gap-list">
+      <div class="gap-row reveal">
+        <div class="gap-n">01</div>
+        <div class="gap-problem"><i class="bi bi-clock pi"></i> Cálculos que toman días</div>
+        <div class="gap-solution"><i class="bi bi-arrow-right si"></i> Análisis automático en segundos con visión por IA</div>
+      </div>
+      <div class="gap-row reveal">
+        <div class="gap-n">02</div>
+        <div class="gap-problem"><i class="bi bi-shuffle pi"></i> Precios que varían según quién cotiza</div>
+        <div class="gap-solution"><i class="bi bi-arrow-right si"></i> Un catálogo único de 60+ ítems como fuente de verdad</div>
+      </div>
+      <div class="gap-row reveal">
+        <div class="gap-n">03</div>
+        <div class="gap-problem"><i class="bi bi-question-circle pi"></i> Totales sin desglose ni justificación</div>
+        <div class="gap-solution"><i class="bi bi-arrow-right si"></i> Cada ítem con cantidad, unidad y subtotal explícito</div>
+      </div>
+      <div class="gap-row reveal">
+        <div class="gap-n">04</div>
+        <div class="gap-problem"><i class="bi bi-folder-x pi"></i> Cotizaciones perdidas en hojas sueltas</div>
+        <div class="gap-solution"><i class="bi bi-arrow-right si"></i> Historial completo con búsqueda, filtro y reimpresión</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Cómo funciona (steps) ───────────────────────────── -->
+<section class="blk" id="proceso">
+  <div class="wrap">
+    <div class="sec-tag reveal">Cómo funciona</div>
+    <h2 class="sec-head reveal">De la imagen al presupuesto en tres pasos.</h2>
+
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-n">1</div>
+        <h4>Sube una imagen</h4>
+        <p>Arrastra o selecciona una foto de planos, fachada, render o fotografía de la obra. JPG, PNG o WEBP.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-n">2</div>
+        <h4>La IA analiza</h4>
+        <p>Google Gemini identifica el tipo de construcción, estima escala y selecciona ítems del catálogo boliviano con cantidades.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-n">3</div>
+        <h4>Obtén el desglose</h4>
+        <p>Recibes la lista itemizada con precios unitarios, subtotales por categoría, total general y tiempo estimado de obra.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Resultados (metrics) ────────────────────────────── -->
+<section class="blk" id="resultados" style="background:var(--bg-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <div class="sec-tag reveal">Impacto operativo</div>
+    <h2 class="sec-head reveal">Menos tiempo cotizando. Más tiempo construyendo.</h2>
+
+    <div class="metrics">
+      <div class="metric reveal">
+        <div class="metric-big">30<span style="font-size:.4em;font-weight:700">seg</span></div>
+        <div class="metric-lbl">Tiempo de análisis</div>
+        <div class="metric-desc">Frente a horas o días de cálculo manual por obra.</div>
+      </div>
+      <div class="metric reveal">
+        <div class="metric-big">60<span style="font-size:.4em;font-weight:700">+</span></div>
+        <div class="metric-lbl">Ítems catalogados</div>
+        <div class="metric-desc">Materiales, mano de obra, acabados y equipos con precio real.</div>
+      </div>
+      <div class="metric reveal">
+        <div class="metric-big">4</div>
+        <div class="metric-lbl">Categorías de costo</div>
+        <div class="metric-desc">Distribución visual y subtotal independiente por categoría.</div>
+      </div>
+    </div>
+    <p class="metrics-note">Resultados representativos. Los precios varían según proveedor, zona y temporada — se recomienda cotización formal antes de iniciar obra.</p>
+  </div>
+</section>
+
+<!-- ── FAQ ─────────────────────────────────────────────── -->
+<section class="blk faq-sec">
+  <div class="wrap">
+    <div class="faq-layout">
+      <div>
+        <div class="sec-tag reveal">Preguntas frecuentes</div>
+        <h2 class="sec-head reveal" style="font-size:2rem;">Lo que necesitas saber antes de empezar.</h2>
+        <p class="sec-lead reveal" style="font-size:1rem;">¿Otra duda? Escríbenos y con gusto te ayudamos.</p>
+      </div>
+      <div class="faq-list reveal">
+        <div class="faq-item">
+          <button class="faq-q">¿Qué problema resuelve El Arqui? <i class="bi bi-plus-lg"></i></button>
+          <div class="faq-a"><div class="faq-a-inner">
+            Automatiza la estimación de costos de construcción. En lugar de calcular materiales, mano de obra y tiempos a mano, subes una imagen de la obra y la IA genera un presupuesto itemizado con precios del mercado boliviano en segundos.
+          </div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">¿Quiénes son los usuarios? <i class="bi bi-plus-lg"></i></button>
+          <div class="faq-a"><div class="faq-a-inner">
+            Arquitectos, ingenieros civiles, contratistas y constructoras de Santa Cruz que necesitan cotizaciones rápidas y consistentes para presentar a sus clientes.
+          </div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">¿Cómo calcula los precios? <i class="bi bi-plus-lg"></i></button>
+          <div class="faq-a"><div class="faq-a-inner">
+            La IA identifica los ítems y estima cantidades a partir de la imagen. El sistema cruza cada ítem con un catálogo de más de 60 materiales, servicios y equipos con precios reales de Santa Cruz (2024), y calcula el subtotal de cada línea.
+          </div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">¿Qué tecnología usa? <i class="bi bi-plus-lg"></i></button>
+          <div class="faq-a"><div class="faq-a-inner">
+            Backend en Python con Flask, base de datos SQLite, y visión computacional con Google Gemini 2.5 Flash. La interfaz usa Bootstrap, Chart.js para los gráficos y notificaciones en tiempo real.
+          </div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">¿Se guardan mis presupuestos? <i class="bi bi-plus-lg"></i></button>
+          <div class="faq-a"><div class="faq-a-inner">
+            Sí. Cada análisis se guarda en tu cuenta con su desglose completo. Puedes buscar, filtrar por fecha o costo, reabrir cualquier presupuesto e imprimirlo cuando lo necesites.
+          </div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">¿Es gratis? <i class="bi bi-plus-lg"></i></button>
+          <div class="faq-a"><div class="faq-a-inner">
+            Crear una cuenta y generar presupuestos es gratuito. Solo necesitas registrarte con tu correo para empezar a analizar imágenes.
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA band ────────────────────────────────────────── -->
+<section class="cta-band">
+  <div class="wrap">
+    <div class="cta-box reveal">
+      <h2>Genera tu primer presupuesto hoy.</h2>
+      <p>Crea una cuenta gratuita y analiza tu primera imagen en menos de dos minutos.</p>
+      <div class="cta-actions">
+        <a href="/register" class="btn btn-accent">Crear cuenta gratis <i class="bi bi-arrow-right"></i></a>
+        <a href="/login" class="btn btn-white">Iniciar sesión</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Footer ──────────────────────────────────────────── -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <a href="#top" class="brand">
+          <span class="brand-mark"><i class="bi bi-rulers"></i></span>
+          <span class="brand-name">El Arqui</span>
+        </a>
+        <p class="foot-mission">
+          Calculadora de presupuestos de construcción impulsada por inteligencia
+          artificial. Proyecto Final de Ciencias de la Computación 1 — UTEPSA.
+        </p>
+      </div>
+      <div class="foot-col">
+        <h5>Producto</h5>
+        <a href="#donde">Dónde aplicar IA</a>
+        <a href="#proceso">Cómo funciona</a>
+        <a href="#resultados">Resultados</a>
+        <a href="/register">Crear cuenta</a>
+      </div>
+      <div class="foot-col">
+        <h5>Proyecto</h5>
+        <a href="#problema">El problema</a>
+        <a href="/login">Iniciar sesión</a>
+        <a href="#top">Inicio</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2024 El Arqui — UTEPSA · Ciencias de la Computación 1 · Ing. Bryana Ojopi Banegas</span>
+      <span class="foot-team">Adrian Pachajaya · Fabian Serrano · Erick Nava · German Lozano</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ── URL de la app desplegada ───────────────────────────
+  // Cuando subas la app a Render / PythonAnywhere, pega aquí su URL.
+  // Déjalo vacío ("") si la landing la sirve la propia app Flask o corre local.
+  // Ejemplo: const APP_URL = "https://elarqui.onrender.com";
+  const APP_URL = "";
+  if (APP_URL) {
+    const base = APP_URL.replace(/\/$/, '');
+    document.querySelectorAll('a[href^="/login"], a[href^="/register"]').forEach(a => {
+      a.href = base + a.getAttribute('href');
+    });
+  }
+
+  // Navbar shadow on scroll
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 10);
+  });
+
+  // Reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const ans  = item.querySelector('.faq-a');
+      const open = item.classList.contains('open');
+      // close all
+      document.querySelectorAll('.faq-item').forEach(i => {
+        i.classList.remove('open');
+        i.querySelector('.faq-a').style.maxHeight = null;
+      });
+      // open this one
+      if (!open) {
+        item.classList.add('open');
+        ans.style.maxHeight = ans.scrollHeight + 'px';
+      }
+    });
+  });
+</script>
+</body>
+</html>

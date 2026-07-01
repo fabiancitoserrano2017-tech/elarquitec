@@ -1,0 +1,14 @@
+# Variables de entorno — NUNCA subir la clave de Gemini
+.env
+
+# Base de datos local (se genera sola)
+arqui.db
+
+# Cache de Python
+__pycache__/
+*.pyc
+
+# Entornos virtuales
+venv/
+.venv/
+env/
